@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>علشانك يا بشمهندسه 🫶</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #fce7f3;
+      background-image: linear-gradient(rgba(255, 245, 247, 0.14), rgba(252, 231, 243, 0.18)), url('8.jpeg');
+      background-size: contain;
+      background-position: center center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+    .eng-hero {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: 0.02em;
+      text-shadow: 0 6px 24px rgba(190, 24, 93, 0.22), 0 2px 0 rgba(255, 255, 255, 0.85);
+    }
+    .fade-in {
+      animation: fadeIn 0.55s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:active {
+      transform: scale(0.98);
+    }
+    .heart-pulse {
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-200 selection:text-rose-900">
+
+  <!-- 1. شاشة البداية -->
+  <section id="welcome-screen" class="min-h-screen flex flex-col items-center justify-center px-6 text-center fade-in">
+    <div class="bg-white/65 backdrop-blur-[2px] border border-white/80 shadow-xl rounded-3xl p-8 max-w-md w-full">
+      <div class="text-5xl mb-5 heart-pulse">💌</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-rose-800 leading-relaxed mb-6">
+        الموقع ده عملتوا بنفسي مخصوص علشانك يا بشمهندسه 🫶
+      </h1>
+      <button onclick="showPasswordScreen()" class="w-full py-3.5 px-6 bg-gradient-to-l from-rose-600 to-pink-500 hover:from-rose-700 hover:to-pink-600 text-white font-bold text-lg rounded-2xl shadow-lg shadow-rose-200 transition transform active:scale-95">
+        ادخلي هنا
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. شاشة الباسورد -->
+  <section id="password-screen" class="hidden min-h-screen flex flex-col items-center justify-center px-6 text-center fade-in">
+    <div class="bg-white/70 backdrop-blur-[2px] border border-white/80 shadow-xl rounded-3xl p-7 sm:p-8 max-w-md w-full">
+      <div class="text-4xl mb-3">🔐</div>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-rose-800 mb-5">
+        اكتبي الباسورد علشان تكملي
+      </h2>
+
+      <form onsubmit="checkPassword(event)" class="space-y-3 text-right">
+        <input
+          id="password-input"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          placeholder="اكتبي الباسورد هنا..."
+          class="w-full px-4 py-3.5 text-center text-base sm:text-lg font-bold text-gray-900 bg-white/85 border border-rose-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-rose-400 focus:bg-white transition"
+        />
+
+        <p class="text-xs sm:text-sm font-extrabold text-gray-800 leading-relaxed pt-1 text-center" dir="auto">
+          الباسورد اسمك بالانجلش"Dalia"
+        </p>
+
+        <p id="password-error" class="hidden text-xs sm:text-sm font-bold text-red-700 bg-red-100/95 border border-red-200 rounded-xl px-3 py-2 text-center">
+          الباسورد مش مظبوط، جربي تاني ("Dalia")
+        </p>
+
+        <button type="submit" class="w-full mt-2 py-3.5 px-6 bg-gradient-to-l from-rose-600 to-pink-500 hover:from-rose-700 hover:to-pink-600 text-white font-bold text-lg rounded-2xl shadow-lg shadow-rose-200 transition transform active:scale-95">
+          دخول
+        </button>
+      </form>
+
+      <button type="button" onclick="backToWelcome()" class="mt-4 w-full py-2.5 px-4 bg-white/80 hover:bg-white text-gray-800 font-bold text-sm rounded-2xl transition">
+        رجوع للبداية
+      </button>
+    </div>
+  </section>
+
+  <!-- 3. الشاشة الرئيسية: المحتوى على اليمين والاسم الإنجليزي على الشمال -->
+  <main id="main-screen" class="hidden min-h-screen w-full px-4 sm:px-8 py-6 fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- العمود الأيمن: كل الكروت والرسائل مسحوبة لليمين -->
+      <div class="lg:col-span-4 w-full max-w-md mx-auto lg:mx-0">
+
+        <!-- شريط علوي فيه زر الخروج لصفحة تسجيل الدخول -->
+        <div class="flex items-center justify-between mb-5 bg-white/65 backdrop-blur-[2px] border border-white/80 rounded-2xl px-4 py-2.5 shadow-sm">
+          <span class="text-xs sm:text-sm font-extrabold text-gray-900">ازيك يحبيبي ❤️</span>
+          <button onclick="openExitPrompt()" class="py-1.5 px-3.5 bg-white/85 hover:bg-white text-rose-800 font-extrabold text-xs sm:text-sm rounded-xl transition active:scale-95">
+            اطلعي من هنا
+          </button>
+        </div>
+
+        <!-- عنوان علوي + عداد الأيام التلقائي -->
+        <div class="text-center mb-6 bg-white/60 backdrop-blur-[2px] border border-white/80 rounded-3xl p-4 shadow-sm">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-white/85 text-rose-800 text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full mb-2.5 shadow-sm">
+            <span>من يوم 1/8/2026</span>
+            <span>•</span>
+            <span id="days-counter">... يوم</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900">ذكرياتنا وكلام من القلب</h2>
+          <p class="text-xs sm:text-sm font-bold text-gray-800 mt-1">دوسي على كل كارت علشان تشوفي اللي جواه</p>
+        </div>
+
+        <!-- الـ 3 كروت -->
+        <div class="space-y-3.5 mb-6">
+
+          <!-- الكارت الأول -->
+          <div onclick="openModal('modal-1')" class="card-hover cursor-pointer bg-white/65 backdrop-blur-[2px] border border-white/80 rounded-2xl p-4 shadow-md hover:shadow-lg flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-white/85 text-rose-600 flex items-center justify-center text-xl shrink-0">
+                💬
+              </div>
+              <div>
+                <span class="text-xs font-extrabold text-gray-900 block mb-0.5">الكارت الأول</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-gray-900">
+                  اول يوم اتكلمنا فيه 16/4/2026
+                </h3>
+              </div>
+            </div>
+            <span class="text-gray-900 text-xl font-extrabold">←</span>
+          </div>
+
+          <!-- الكارت الثاني -->
+          <div onclick="openModal('modal-2')" class="card-hover cursor-pointer bg-white/65 backdrop-blur-[2px] border border-white/80 rounded-2xl p-4 shadow-md hover:shadow-lg flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-white/85 text-pink-600 flex items-center justify-center text-xl shrink-0">
+                📸
+              </div>
+              <div>
+                <span class="text-xs font-extrabold text-gray-900 block mb-0.5">الكارت التاني</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-gray-900">
+                  ده ذكريات كل مره اتقابلنا فيها
+                </h3>
+              </div>
+            </div>
+            <span class="text-gray-900 text-xl font-extrabold">←</span>
+          </div>
+
+          <!-- الكارت الثالث -->
+          <div onclick="openModal('modal-3')" class="card-hover cursor-pointer bg-white/65 backdrop-blur-[2px] border border-white/80 rounded-2xl p-4 shadow-md hover:shadow-lg flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-white/85 text-red-600 flex items-center justify-center text-xl shrink-0">
+                ❤️
+              </div>
+              <div>
+                <span class="text-xs font-extrabold text-gray-900 block mb-0.5">الكارت التالت</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-gray-900">
+                  كلام من القلب
+                </h3>
+              </div>
+            </div>
+            <span class="text-gray-900 text-xl font-extrabold">←</span>
+          </div>
+
+        </div>
+
+        <!-- زرار دعوة وأمنية -->
+        <div class="mb-6">
+          <button onclick="openWishModal()" class="w-full py-3.5 px-5 bg-gradient-to-l from-rose-600/95 via-pink-500/95 to-rose-600/95 hover:from-rose-600 hover:to-pink-600 text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-lg shadow-rose-200/80 transition transform active:scale-95 flex items-center justify-center gap-2">
+            <span>دعوات ليكي يحبيب عيوني من كل قلبي 😚❤️</span>
+          </button>
+        </div>
+
+        <!-- الرسالة العريضة تحت الـ 3 كروت -->
+        <section class="bg-white/70 backdrop-blur-[2px] border border-white/80 rounded-3xl p-5 sm:p-6 shadow-xl mb-6">
+          <div class="flex items-center gap-2 mb-3 text-rose-900">
+            <span class="text-xl">✨</span>
+            <h3 class="text-base sm:text-lg font-extrabold">كلمة أخيرة ليكي يا بشمهندسه ❤️🫶</h3>
+          </div>
+          <p class="text-gray-900 font-extrabold text-sm sm:text-base leading-loose whitespace-pre-line">
+كنت حابب اعمل الفكره دي يوم عيد ميلادك بس لسه بدري باقي عليه شهر ونص تقريبا و قررت اني اعملوا لما شوفتك امبارح يعني قلبي كان صابر اول لما شوفتك مقدرتش استحمل لحد يوم عيد ميلادك 
+كل اللي طالبوا منك تسامحيني كل اي حاجه وحشه عملتها معاكي سواء لما كنا سوا او لما سبنا بعض 
+حقك عليا يحبيبي من اي حاجه عملتها معاكي ونا اسف لو زعلتك ف يوم و افتكري ليا اي حاجه حلوه عملتها معاكي 
+و الف مبروك قبول اخوكي يوسف ف كليه الشرطه فرحتله من كل قلبي اول لما عرفت ولما شوفت الفيديوهات و الزفه اللي عملتوها قدام البيت بعد لما اتقبل و كان نفسي اكون وقتها معاكي و اشاركك الفرحه 
+وعايز اقولك حاجه و اتمني توافقي 
+ لو حابه نرجع نتكلم كصحاب و زمايل كليه يعني نتكلم عن الدراسه و مش كل يوم كمان 
+يعني ياريت والله ترضي بكدا هبقي مبسوط اووي 
+ولو مش حابه مش هقدر الومك و هختفي من حياتك تاني زي منا مختفي حاليا 
+اخر حاجه حابب اقولها يارب اشوفك مبسوطه و بخير دايما و ناجحه ف حياتك و متفوقه دايما و عايزك تعرفي اني لسه بحبك و هفضل احبك و مر ع فراقنا 4 شهور ونص من يوم 1/8/2026 ولسه الحب زي ما هو بالعكس ده كل يوم بيزيد عن اللي قبله 
+و اتمني يكون الويب ده عجبك عملتوا ع قد ما قدرت الصراحه بس قولت حاجه اعملها علشانك فداكي 
+و اتمني توافقي ع طلبي اننا نرجع نتكلم كصحاب لاني مش متقبل فكره انك بعيده عني ولو مش موافقه برضو هفضل احبك و احب اشوفك بخير و لو موافقتيش حتي ع الاقل متعمليش بلوك و اسال عليكي كل فتره ده بعد اذنك طبعا 
+هستناكي تردي عليا يحبيبي اننا نتكلم كصحاب و زمايل دراسه و اعتبريني اخوكي الكبيرمع احترامي ليوسف طبعا لانه اكبر مني بشهور تقريبا و عندي امل توافقي
+          </p>
+        </section>
+
+        <!-- فقرة مستقلة تحت كلمة أخيرة -->
+        <section class="bg-white/70 backdrop-blur-[2px] border border-white/80 rounded-3xl p-5 sm:p-6 shadow-xl">
+          <p class="text-gray-900 font-extrabold text-sm sm:text-base leading-loose whitespace-pre-line">
+ساعدني ف الموقع جميناي 😂
+بس الكود كتبته ب ايدي علشان ليكي يبقي لازم اتعب فيه
+هستني ردك واتساب يحبيبي
+          </p>
+        </section>
+
+      </div>
+
+      <!-- العمود الأوسط: مساحة حرة لظهور صورة الخلفية ووشها بوضوح -->
+      <div class="hidden lg:block lg:col-span-4 min-h-[70vh] pointer-events-none"></div>
+
+      <!-- العمود الأيسر: نص إنجليزي عريض بتصميم خط مميز يملأ المساحة الشمال -->
+      <div class="lg:col-span-4 w-full flex items-center justify-center lg:min-h-[75vh] py-4" dir="ltr">
+        <div class="eng-hero text-center select-none px-4 py-6 rounded-3xl bg-white/30 backdrop-blur-[1px] border border-white/50 w-full">
+          <p class="text-5xl sm:text-6xl xl:text-7xl font-black text-rose-900 leading-[1.08] tracking-tight">
+            Eng. Dalia
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- نافذة رسالة الخروج قبل شاشة الباسورد -->
+  <div id="modal-exit" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 my-8 shadow-2xl fade-in text-center">
+      <div class="text-4xl mb-3">🫶</div>
+      <h3 class="text-lg font-extrabold text-rose-700 mb-3">قبل ما تمشي</h3>
+      <p class="text-gray-800 font-extrabold text-base leading-loose bg-rose-50/80 border border-rose-100 rounded-2xl p-4">
+        شوفتي كله ؟ ياريت تشوفيهم كلهم لانهم طالعين من القلب
+        <br />
+        يارب يكون عجبك يحبيبي و دي اقل حاجه اقدر اعملهالك و مستني رايك فيه
+      </p>
+      <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+        <button onclick="confirmLogoutToPassword()" class="flex-1 py-3 px-4 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md transition">
+          كملي لصفحة الباسورد
+        </button>
+        <button onclick="closeModal('modal-exit')" class="py-3 px-5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-2xl transition">
+          خليكي هنا
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الكارت الأول -->
+  <div id="modal-1" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 my-8 shadow-2xl fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold text-rose-600">اول يوم اتكلمنا فيه 16/4/2026</h3>
+        <button onclick="closeModal('modal-1')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-bold flex items-center justify-center">✕</button>
+      </div>
+      
+      <div class="rounded-2xl overflow-hidden border border-gray-200 mb-4 shadow-sm">
+        <img src="7.jpeg" alt="أول شات 16/4/2026" class="w-full h-auto object-contain" />
+      </div>
+
+      <p class="text-gray-700 text-base leading-relaxed font-semibold bg-rose-50/70 p-4 rounded-2xl border border-rose-100">
+        " ده اول يوم اتكلمنا فيه واول رساله بينا كنت وقتها مبسوط و ارتحتلك ف وقتها و دي مش طبيعتي بس وقتها حسيت معاكي بالامان و حسيت كاني اعرفك من زمان وف اليوم ده انا فاكر فضلنا نحكي و نهزر للساعه 2 تقريبا و كان علينا امتحانات نمت ونا مبسوط لاني حسيت انك شخصيه كويسه و طيبه "
+      </p>
+
+      <button onclick="closeModal('modal-1')" class="mt-6 w-full py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md transition">
+        اطلعي شوفي باقي الكروت
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة الكارت الثاني -->
+  <div id="modal-2" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 my-8 shadow-2xl fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-5 sticky top-0 bg-white z-10">
+        <h3 class="text-lg font-extrabold text-pink-600">ذكريات كل مره اتقابلنا فيها</h3>
+        <button onclick="closeModal('modal-2')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="space-y-8">
+        
+        <!-- اليوم الأول: 19/4/2026 -->
+        <div class="bg-rose-50/50 border border-rose-100 rounded-2xl p-4">
+          <h4 class="text-base font-extrabold text-rose-700 mb-3 bg-rose-100/80 inline-block px-3 py-1 rounded-xl">
+            19/4/2026 ( اول يوم اتقابلنا فيه )
+          </h4>
+          
+          <div class="grid grid-cols-2 gap-2.5 mb-3">
+            <img src="1.jpeg" alt="ذكرى 19/4" class="rounded-xl w-full h-44 object-cover shadow-sm" />
+            <img src="2.jpeg" alt="ذكرى 19/4" class="rounded-xl w-full h-44 object-cover shadow-sm" />
+            <img src="3.jpeg" alt="ذكرى 19/4" class="rounded-xl w-full h-44 object-cover shadow-sm" />
+            <img src="4.jpeg" alt="ذكرى 19/4" class="rounded-xl w-full h-44 object-cover shadow-sm" />
+          </div>
+
+          <div class="mb-4 rounded-xl overflow-hidden shadow-sm border border-rose-200 bg-black">
+            <video controls playsinline class="w-full max-h-64 mx-auto">
+              <source src="5.mp4" type="video/mp4" />
+              متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+          </div>
+
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed font-semibold whitespace-pre-line">
+" فاكره ي داليا اول يوم اتقبالنا فيه؟ اهو دي الذكريات بتاعته و الذكريات اللي عايش عليها و مصبراني شويه 
+مش عارف اوصف فرحتي ف اليوم ده كانت عامله ازاي اول مره اشوفك و وقتها كلنا سندوتشات سوري مع بعض و شربنا استينج و جبتلك لبان و صورنا تيك توك و اتصورنا احنا مع بعض بس للاسف الصور مش معايا 
+ف اليوم ده اول مره امسك ايدك وقتها حسيت بالامان و ان ف شخص حنين عليا ف ضهري اجري عليه ف الحزن قبل الفرح 
+ونتي ماشيه ف اليوم مكنتش عايز اسيب ايدك ولا اسيبك تمشي اصلا كنت عايز افضل شايفك قدامي دايما 
+كدا واسمع صوتك
+          </p>
+        </div>
+
+        <!-- اليوم الثاني: 26/4/2026 -->
+        <div class="bg-pink-50/50 border border-pink-100 rounded-2xl p-4">
+          <h4 class="text-base font-extrabold text-pink-700 mb-3 bg-pink-100/80 inline-block px-3 py-1 rounded-xl">
+            يوم 26/4/2026 ده تاني مره انزل معاكي فيها
+          </h4>
+
+          <div class="mb-3 rounded-xl overflow-hidden shadow-sm border border-pink-200">
+            <img src="6.jpeg" alt="ذكرى 26/4/2026" class="w-full max-h-80 object-cover" />
+          </div>
+
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed font-semibold whitespace-pre-line">
+"دي تاني مره اشوفك فيها ي داليا وقتها جبنا كريب و كوكتيل و كلنا سوا و لما الكلب جه عندنا و وقفتي تاكليه ونا صورتك و لما اكلتيني الكوكتيل بايدك و اتصورنا الصوره دي قبل ما نمشي 
+كل تفاصيل اليوم ف بالي و اي يوم خرجنا فيه كان ف بالي و عايش ع ذكريات كل يوم خرجنا فيه سوا"
+          </p>
+        </div>
+
+        <!-- اليوم الثالث: 3/5/2026 -->
+        <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-4">
+          <h4 class="text-base font-extrabold text-amber-800 mb-3 bg-amber-100/80 inline-block px-3 py-1 rounded-xl">
+            يوم 3/5/2026
+          </h4>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed font-semibold whitespace-pre-line">
+" دي تالت مره ننزل فيها وقتها كنتي جايه من البلد و جيبالي معاكي بانيه و اول مره ادوق الاكل من ايدك و اكلتيني بايدك و كنت جايب كوكتيل برضو و كلنا سوا و وقفنا ورا حاسبات كدا عند الباصات القديمه وقفنا نحكي و نهزر و قضينا يوم توحفه "
+          </p>
+        </div>
+
+        <!-- اليوم الرابع: 6/6/2026 -->
+        <div class="bg-purple-50/50 border border-purple-100 rounded-2xl p-4">
+          <h4 class="text-base font-extrabold text-purple-800 mb-3 bg-purple-100/80 inline-block px-3 py-1 rounded-xl">
+            يوم 6/6/2026
+          </h4>
+          <p class="text-gray-700 text-sm sm:text-base leading-relaxed font-semibold whitespace-pre-line">
+دي اخر مره اشوفك و اقعد معاكي فيها ي داليا كانت ايام الفاينل و وقتها كنت جايب اكل و مستنيكي تطلعي من امتحان الانجليزي و كلنا و ضحكنا و اديتك العيديه بس مشينا بدري علشان كنتي عايزه تلحقي القطر لانك كنتي بتروحي و تيجي ايام الفاينل 
+اليوم ده مكنتش عايزك تمشي و كانه قلبي كان حاسس اني مش هشوفك ولا هقعد معاكي تاني "
+          </p>
+        </div>
+
+        <!-- نهاية الكارت التاني: الجملة + صورة 9 -->
+        <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-4 text-center">
+          <p class="text-rose-800 text-base sm:text-lg font-extrabold leading-relaxed mb-3">
+            اللي باقيلي منك و من ذكرياتك ينور عيني
+          </p>
+          <div class="rounded-xl overflow-hidden shadow-sm border border-rose-200">
+            <img src="9.jpeg" alt="اللي باقيلي منك و من ذكرياتك ينور عيني" class="w-full max-h-80 object-cover" />
+          </div>
+        </div>
+
+      </div>
+
+      <button onclick="closeModal('modal-2')" class="mt-6 w-full py-3 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-2xl shadow-md transition">
+        اطلعي شوفي باقي الكروت
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة الكارت الثالث -->
+  <div id="modal-3" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 my-8 shadow-2xl fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold text-red-600">كلام من القلب ❤️</h3>
+        <button onclick="closeModal('modal-3')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <p class="text-gray-800 text-sm sm:text-base leading-loose font-semibold bg-red-50/60 p-5 rounded-2xl border border-red-100 whitespace-pre-line">
+" مش عارف اقول اي ولا مجهز اصلا كلام اقوله ليكي 
+بس كل اللي اقدر اقوله انك وحشاني اووي و ربنا يعلم الذكريات عامله فيا اي و مكالمات الفون اللي كانت بالساعات بينا اللي كنا بنقعد للفجر نحكي و نتكلم و مش بنقفل غير لما حد فينا ينام 
+وحشني كل مره بنزل معاكي فيها وحشني نتمشي ف الشارع بتاع هندسه و وحشني قعده هندسه و المكان بتاعنا اللي كنا بنتقابل فيها اللي لحد الان رجلي مش قادره تروح هناك 
+عارف انك محبتنيش بالطريقه اللي انا حبيتك بيها او ممكن يكون انتي اتعودتي ع وجودي 
+حتي لما شوفتك ونتي طالعه ونا قاعد ع السلم نظراتك ليا نظرات واحده مش طيقاني اصلا ولا حابه تشوفني ونا والله بدعي دايما اشوفك ف الكليه و سبحان الله انا مش بكون مخطط اشوفك و بشوفك ولما بخطط مش بشوفك ف سايبها زي ما تيجي انا بدعي بس اشوفك صدفه من غير ما اخطط 
+وحشاني اووي ي داليا و اقسم بالله يعني تقريبا انا كل يوم دموعي ف عيني لما بفتكر الذكريات و خصوصا اليوم اللي بشوفك فيه يبووي ع الدموع و الذكريات اللي بتيجي ف بالي ونا فاتح الصور و حتي التوكه اللي ميدهاني لابسها ف ايدي دايما حتي ونا نايم و المنديل برضو ع طول ف جيبي مش بيطلع منه 
+مش عارف اقول اي تاني والله بس كلامي طالع من قلبي و حبي ليكي حب مش عادي والله انا عمري ما حبيت حد كدا ولا اتعودت و اتعلقت بحد كدا انتي اول حب و مش هعرف احب بعدك تاني ابدا ونا متاكد من كدا و بدعي ربنا تكوني من نصيبي لاني لو واحده تانيه كانت من نصيبي هظلمها معايا اني مش هعرف احبها ربع الحب اللي بحبهولك"
+      </p>
+
+      <button onclick="closeModal('modal-3')" class="mt-6 w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-2xl shadow-md transition">
+        رجوع للصفحة الرئيسية
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة دعوة وأمنية -->
+  <div id="modal-wish" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 my-8 shadow-2xl fade-in">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+        <span id="wish-badge" class="text-xs font-extrabold bg-rose-100 text-rose-700 px-3 py-1 rounded-full">دعوة من القلب</span>
+        <button onclick="closeModal('modal-wish')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="bg-rose-50/70 border border-rose-100 rounded-2xl p-5 min-h-[140px] flex items-center justify-center text-center">
+        <p id="wish-text" class="text-gray-800 font-bold text-base sm:text-lg leading-loose whitespace-pre-line"></p>
+      </div>
+
+      <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+        <button onclick="nextWish()" class="flex-1 py-3 px-4 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow-md transition">
+          دعوة / أمنية تانية ✨
+        </button>
+        <button onclick="closeModal('modal-wish')" class="py-3 px-5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-2xl transition">
+          قفلي
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const wishes = [
+      {
+        badge: "دعوة ليكي يا داليا 🤍",
+        text: "يارب دايما اشوفك مبسوطه و بخير و ضحكتك مكمله و ناجحه و متفوقه ف كليتك و حياتك كلها و ربنا يحققلك كل اللي بتتمنيه و يبعد عنك اي حاجه تزعلك"
+      },
+      {
+        badge: "أمنية من قلبي ✨",
+        text: "بتمني من ربنا يحفظك و يطمن قلبك دايما و لو لينا نصيب مع بعض ف الخير يجمعنا ع خير و لو مش نصيب يكتبلك الاحسن دايما و يفضل قلبي دايما بيتمنالك الخير"
+      },
+      {
+        badge: "دعوة و أمنية سوا ❤️",
+        text: "بدعي ربنا تكوني دايما ف احسن حال و مرتاحه البال و امنيتي البسيطه اننا نرجع نتكلم كصحاب و زمايل كليه من غير اي زعل و لا خصام و ربنا يسعدك دايما يحبيبي"
+      }
+    ];
+
+    let wishIndex = 0;
+
+    function updateDaysCounter() {
+      const startDate = new Date(2026, 7, 1); // 1/8/2026
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffTime = today - startDate;
+      const diffDays = Math.max(0, Math.floor(diffTime / (1000 * 60 * 60 * 24)));
+      const counterEl = document.getElementById('days-counter');
+      if (counterEl) {
+        counterEl.textContent = `${diffDays} يوم من الفراق`;
+      }
+    }
+
+    function hideAllScreens() {
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('password-screen').classList.add('hidden');
+      document.getElementById('main-screen').classList.add('hidden');
+    }
+
+    function showPasswordScreen() {
+      hideAllScreens();
+      document.getElementById('password-screen').classList.remove('hidden');
+      document.getElementById('password-error').classList.add('hidden');
+      const input = document.getElementById('password-input');
+      input.value = '';
+      setTimeout(() => input.focus(), 100);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToWelcome() {
+      hideAllScreens();
+      document.getElementById('welcome-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function checkPassword(event) {
+      event.preventDefault();
+      const input = document.getElementById('password-input');
+      const entered = input.value.trim().replace(/\s+/g, '').toLowerCase();
+      const errorEl = document.getElementById('password-error');
+
+      if (entered === 'dalia') {
+        errorEl.classList.add('hidden');
+        hideAllScreens();
+        document.getElementById('main-screen').classList.remove('hidden');
+        updateDaysCounter();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function openExitPrompt() {
+      openModal('modal-exit');
+    }
+
+    function confirmLogoutToPassword() {
+      closeModal('modal-exit');
+      showPasswordScreen();
+    }
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = 'auto';
+    }
+
+    function renderWish() {
+      const current = wishes[wishIndex];
+      document.getElementById('wish-badge').textContent = current.badge;
+      document.getElementById('wish-text').textContent = current.text;
+    }
+
+    function openWishModal() {
+      renderWish();
+      openModal('modal-wish');
+    }
+
+    function nextWish() {
+      wishIndex = (wishIndex + 1) % wishes.length;
+      renderWish();
+    }
+
+    updateDaysCounter();
+  </script>
+</body>
+</html>
